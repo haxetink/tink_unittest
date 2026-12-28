@@ -11,12 +11,13 @@ jobs:
     runs-on: ${{ (matrix.target == 'php' || matrix.target == 'lua') && 'ubuntu-24.04' || 'ubuntu-latest' }}
     continue-on-error: ${{ matrix.haxe-version == 'nightly' }}
     strategy:
+      fail-fast: false
       matrix:
         haxe-version:
           - stable
           - nightly
         tink_core:
-          - v1
+          - '1.27.1'
           - master
         target: 
           - interp
